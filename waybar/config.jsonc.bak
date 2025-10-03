@@ -1,0 +1,254 @@
+{
+  "layer": "top",
+  "position": "top",
+  "autohide": true,
+  "autohide-blocked": false,
+  "exclusive": true,
+  "passthrough": false,
+  "gtk-layer-shell": true,
+  /* === Modules Order === */
+  "modules-left": [
+    "custom/archicon",
+    "clock",
+    "niri/window",
+    "mpris"
+  ],
+  "modules-center": [],
+  "modules-right": [
+    "custom/tailscale",
+    "custom/vpn-location",
+    "network",
+    "bluetooth",
+    "idle_inhibitor",
+    "custom/wallpaper",
+    "pulseaudio",
+    "custom/backlight",
+    "power-profiles-daemon",
+    "battery"
+  ],
+  /* === Modules Left === */
+  "custom/archicon": {
+    "format": "󰻀",
+    "on-click": "/home/penguin/.config/waybar/scripts/fuzzel/toggle-fuzzel.sh",
+    "tooltip": false
+  },
+  "clock": {
+    "timezone": "America/Denver",
+    "format": "{:%H:%M | %d-%b}",
+    "tooltip-format": "{calendar}",
+    "calendar": {
+      "mode": "month"
+    }
+  },
+  "cpu": {
+    "format": "{usage}% ",
+    "tooltip": true,
+    "tooltip-format": "CPU: {usage}%\nCores: {cores}"
+  },
+  "memory": {
+    "format": "{}% 󰍛",
+    "tooltip": true,
+    "tooltip-format": "RAM: {used} / {total} ({percentage}%)"
+  },
+  "disk": {
+    "format": "{percentage_free}% ",
+    "tooltip": true,
+    "tooltip-format": "Free: {free} / {total} ({percentage_free}%)"
+  },
+  "temperature": {
+    "format": "{temperatureC}°C {icon}",
+    "thermal-zone": 12,
+    "states": {
+      "high": 80,
+      "med": 40,
+      "low": 0
+    },
+    "tooltip": true,
+    "tooltip-format": "Actual: {temperatureC}°C\nCritical > 80°C",
+    "format-icons": [""]
+  },
+  "niri/window": {
+    "format": "{}",
+    "empty-format": "",
+    "max-length": 40,
+    "rewrite": {
+      "(.*) — LibreWolf": "󰖟 $1",
+      "(.*)empty project": "",
+      "(.*) - fish": ">[$1]"
+    }
+  },
+
+  "mpris": {
+    "format": "{player_icon} {title} - {artist}",
+    "format-paused": "{status_icon} <i>{title} - {artist}</i>",
+    "max-length": 40,
+    "player-icons": {
+      "default": "▶"
+    },
+    "status-icons": {
+      "paused": "",
+      "playing": "",
+      "stopped": ""
+    }
+    // "ignored-players": ["firefox"]
+  },
+
+  /* === Modules Center === */
+  "niri/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "default": "",
+      "active": ""
+    },
+    "disable-scroll": true,
+    "all-outputs": true,
+    "sort-by-number": true
+  },
+
+  /* === Modules Right === */
+  "tray": {
+    "icon-size": 21,
+    "spacing": 10,
+    "icons": {
+      "blueman": "bluetooth",
+      "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
+    }
+  },
+  /* "wlr/taskbar": {
+    "format": "{icon}",
+    "all-outputs": false,
+    "active-first": false,
+    "tooltip-format": "{name}",
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "ignore-list": [
+      "rofi",
+      "mako"
+    ]
+  },*/
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": ""
+    }
+  },
+  
+
+  "custom/wallpaper": {
+    "format": "", // or whatever icon/text you like
+    "on-click": "systemctl --user start wallpaper.service",
+    "tooltip": "Change wallpaper"
+  },
+
+
+
+//  "pulseaudio": {
+  //    "format": "{volume}% {icon}",
+  //    "format-muted": "{format_source}",
+  //    "format-icons": {
+  //      "default": [
+  //        "",
+  //        ""
+  //      ]
+  //    }
+  //  },
+  "pulseaudio": {
+    "format": "{volume}% {icon}",
+    "format-muted": "󰖁", // Use a distinct mute icon
+    "format-icons": {
+      "default": [
+        // "󰖁", // Muted (if for some reason format-muted doesn't show)
+        "󰕿", // Low
+        "󰖀", // Medium
+        "󰕾" // High
+      ]
+    },
+    "tooltip": false, // Optional: disable tooltip if you don't need it
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-click-right": "pavucontrol", // Optional: open volume control on right-click
+    "scroll-step": 5 // Percentage to change volume on scroll
+  },
+
+  "custom/backlight": {
+    "format": "{}", // The script now outputs the full string (icon + %)
+    "exec": "~/.config/waybar/scripts/backlight/backlight.sh", // Path to your script
+    "interval": 5, // Script will run every 5 seconds to update
+    "on-scroll-up": "brightnessctl set 5%+ && pkill -SIGUSR1 waybar", // Update on scroll
+    "on-scroll-down": "brightnessctl set 5%- && pkill -SIGUSR1 waybar", // Update on scroll
+    "signal": 1, // The signal number to use for refreshing (USR1)
+  },
+
+  "custom/tailscale": {
+    "exec": "~/.config/waybar/scripts/waybar-tailscale/waybar-tailscale.sh --status",
+    "on-click": "exec ~/.config/waybar/scripts/waybar-tailscale/waybar-tailscale.sh --toggle",
+    "exec-on-event": true,
+    "format": "{icon}",
+    "format-icons": {
+      "connected": "",
+      "stopped": ""
+    },
+    "tooltip": true,
+    "return-type": "json",
+    "interval": 3,
+    "signal": 1
+  },
+
+  "custom/vpn-location": {
+    "exec": "~/.config/waybar/scripts/waybar-tailscale/vpn-location.sh",
+    "interval": 60,
+    "return-type": "json",
+    "tooltip": true
+  },
+
+  "network": {
+    "on-click": "exec /home/penguin/.config/waybar/scripts/rofi/toggle-rofi-wifi.sh",
+    "format-wifi": "{essid} {icon}",
+    "format-disconnected": "Disconnected 󰖪",
+    "tooltip-format-wifi": "{essid} {signalStrength}%",
+    "tooltip-format-disconnected": "Disconnected",
+    "max-length": 50,
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"]
+  },
+
+  "bluetooth": {
+    "on-click": "exec blueman-manager",
+    "format": "{status} ",
+    "format-connected": " {device_alias}",
+    "format-connected-battery": " {device_alias} {icon}",
+    "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connections",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connections",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+  },
+
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+    "tooltip": true,
+    "format-icons": {
+      "default": "",
+      "performance": "",
+      "balanced": "",
+      "power-saver": ""
+    }
+  },
+  "battery": {
+    "interval": 8,
+    "states": {
+      "full": 100,
+      "half": 50,
+      "quarter": 25,
+      "warning": 20,
+      "critical": 10
+    },
+    "format": "{power:.1f}W | {time} | {capacity}% {icon}",
+    "format-icons": ["", "", "", "", ""],
+    "format-charging": "{power:.1f}W | {time} | {capacity}% 󰟩"
+  }
+}
+
+
+
+

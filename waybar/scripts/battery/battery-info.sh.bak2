@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+
+# Temp file to store previous samples
+statefile="/tmp/waybar-batt-stats"
+max_samples=8   # 8 samples × 8s interval ≈ 64s history
+
+bat=$(upower -e | grep BAT | head -n1)
+info=$(upower -i "$bat")
+
+capacity=$(echo "$info" | awk '/percentage:/ {print $2}' | tr -d '%')
+status=$(echo "$info" | awk -F: '/state:/ {gsub(/^[ \t]+/, "", $2); print $2}')
+power=$(echo "$info" | awk '/energy-rate:/ {print $2}')   # in W
+
+# Append new power reading
+echo "$power" >> "$statefile"
+
+# Keep only last $max_samples
+tail -n $max_samples "$statefile" > "$statefile.tmp"
+mv "$statefile.tmp" "$statefile"
+
+# Compute average power
+avg_power=$(awk '{s+=$1} END {if(NR>0) printf "%.2f", s/NR; else print 0}' "$statefile")
+
+# Compute time remaining based on avg_power
+if [[ "$avg_power" != "0" && "$status" == "discharging" ]]; then
+    energy=$(echo "$info" | awk '/energy:/ {print $2}')  # Wh left
+    hours=$(awk -v e="$energy" -v p="$avg_power" 'BEGIN {print e/p}')
+    h=$(echo "$hours" | cut -d. -f1)
+    m=$(awk -v h="$hours" 'BEGIN {print int((h - int(h)) * 60)}')
+    time=$(printf "%d:%02d" "$h" "$m")
+else
+    time="--:--"
+fi
+
+# Pick icon
+if   [ "$capacity" -ge 90 ]; then icon=""
+elif [ "$capacity" -ge 70 ]; then icon=""
+elif [ "$capacity" -ge 40 ]; then icon=""
+elif [ "$capacity" -ge 20 ]; then icon=""
+else icon=""; fi
+
+if [ "$status" = "charging" ]; then
+    icon="󰟩"
+fi
+
+# Determine CSS state class
+if   [ "$capacity" -ge 100 ]; then state="full"
+elif [ "$capacity" -ge 50 ];  then state="half"
+elif [ "$capacity" -ge 25 ];  then state="quarter"
+elif [ "$capacity" -ge 20 ];  then state="warning"
+else state="critical"; fi
+
+# Emit JSON for Waybar
+jq -nc \
+  --arg text "$avg_power W | $time | $capacity% $icon" \
+  --arg class "$state" \
+  --arg tooltip "Averaged over ~1 min" \
+  '{text:$text, class:$class, tooltip:$tooltip}'
+

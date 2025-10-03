@@ -1,0 +1,337 @@
+/* -- Global rules -- */
+* {
+  border: none;
+  font-family: "JetbrainsMono Nerd Font";
+  font-size: 15px;
+  min-height: 10px;
+}
+
+window#waybar {
+  background: #333C43;
+}
+
+window#waybar.hidden {
+  opacity: 0.2;
+}
+
+/* - Genera rules for visible modules -- */
+#custom-archicon,
+#clock,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#workspaces,
+#window,
+#mpris,
+#idle_inhibitor,
+#pulseaudio,
+#custom-backlight,
+#bluetooth,
+#network,
+#custom-tailscale,
+#power-profiles-daemon,
+#battery {
+  color: #293136;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  padding-left: 10px;
+  padding-right: 10px;
+  transition: none;
+}
+
+
+/* Separation to the left */
+#custom-archicon,
+#cpu,
+#custom-tailscale,
+#idle_inhibitor {
+  margin-left: 5px;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+/* Separation to the rigth */
+#clock,
+#temperature,
+#custom-backlight,
+#battery {
+  margin-right: 5px;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+/* -- Specific styles -- */
+
+/* Modules left */
+#custom-archicon {
+  font-size: 20px;
+  color: #7FBBB3;
+  background: #434F55;
+  padding-right: 17px;
+  padding-left: 17px;
+}
+
+#clock {
+  background: #434F55;
+  color: #D3C6AA;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+#cpu {
+  background: #E69875;
+  border-right: 2px solid #293136;
+}
+
+#memory {
+  background: #E69875;
+  border-right: 2px solid #293136;
+}
+
+#disk {
+  background: #E69875;
+  border-right: 2px solid #293136;
+}
+
+#temperature {
+  background: #E69875;
+}
+
+#temperature.critical {
+  background: #E67E80;
+}
+
+#window {
+  background: #434F55;
+  color: #D3C6AA;
+  font-weight: bold;
+  border-radius: 10px;
+  margin-right: 6px;
+}
+
+#mpris {
+  background: #434F55;
+  color: #D3C6AA;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+/* Modules center */
+#workspaces {
+  background: #434F55;
+  border-radius: 10px;
+  margin: 6px 6px;
+  padding-right: 6px;
+  padding-left: 6px;
+}
+
+#workspaces button {
+  color: #333C43;
+  background: transparent;
+  padding-right: 4px;
+  padding-left: 4px;
+  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+
+#workspaces button.occupied {
+  color: #3A464C;
+}
+
+#workspaces button.active {
+  color: #A7C080;
+  text-shadow: 0 0 4px #ABE9B3;
+}
+
+#workspaces button:hover {
+  color: #D3C6AA;
+}
+
+#workspaces button.active:hover {}
+
+/* Modules right */
+#tray {
+  background: #333C43;
+}
+#taskbar {
+  background: #333C43;
+  border-radius: 10px;
+  padding-right: 6px;
+  padding-left: 6px;
+  margin: 6px 5px;
+}
+
+#taskbar button {
+  padding-right: 6px;
+  padding-left: 6px;
+  margin: 0px 3px;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+#taskbar button.active {
+  background: #A7C080;
+}
+
+#taskbar button:hover {
+  background: #D3C6AA;
+}
+
+#idle_inhibitor.activated {
+  background: #E67E80;
+  padding-right: 16px;
+  padding-left: 10px;
+  border-right: 2px solid #293136;
+}
+
+#idle_inhibitor.deactivated {
+  background: #DBBC7F;
+  padding-right: 16px;
+  padding-left: 10px;
+  border-right: 2px solid #293136;
+}
+#pulseaudio {
+  color: #293136;
+  background: #DBBC7F;
+  border-right: 2px solid #293136;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+#custom-backlight {
+  color: #293136;
+  background: #DBBC7F;
+  padding-left: 6px;
+  padding-right: 8px;
+  margin-right: 6px;
+}
+
+#custom-tailscale.connected {
+  background: #A7C080;
+  color: #293136;
+  border-right: 2px solid #293136;
+  padding-left: 8px;
+  margin-left: 0;
+}
+
+#custom-tailscale.stopped {
+  background: #555F66;
+  color: #293136;
+  border-right: 2px solid #293136;
+  padding-left: 8px;
+  margin-left: 0;
+}
+
+#network {
+  background: #A7C080;
+  padding-right: 12px;
+  padding-left: 6px;
+  border-right: 2px solid #293136;
+}
+
+#bluetooth {
+  background: #A7C080;
+  color: #293136;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  margin-right: 6px;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+#power-profiles-daemon.performance {
+    background: #E67E80;
+    color: #293136;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-right: 2px solid #293136;
+    padding-right: 8px;
+    padding-left: 6px;
+}
+
+#power-profiles-daemon.balanced {
+    background: #7FBBB3;
+    color: #293136;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-right: 2px solid #293136;
+    padding-right: 12px;
+    padding-left: 6px;
+}
+
+#power-profiles-daemon.power-saver {
+    background: #A7C080;
+    color: #293136;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-right: 2px solid #293136;
+    padding-right: 12px;
+    padding-left: 6px;
+}
+
+#battery.full {
+    background: #A7C080;
+    color: #293136;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-right: 13px;
+}
+
+#battery.half {
+    background: #DBBC7F;
+    color: #293136;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-right: 13px;
+}
+
+#battery.quarter {
+    background: #E69875;
+    color: #293136;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-right: 13px;
+}
+
+#battery.warning {
+    background: #E67E80;
+    color: #293136;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-right: 13px;
+}
+
+#battery.critical {
+    background: #E67E80;
+    color: #293136;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-right: 13px;
+}
+
+#battery:hover,
+#custom-archicon:hover,
+#cpu:hover,
+#memory:hover,
+#disk:hover,
+#temperature:hover,
+#idle_inhibitor:hover,
+#pulseaudio:hover,
+#custom-backlight:hover,
+#bluetooth:hover,
+#network:hover,
+#custom-tailscale:hover,
+#power-profiles-daemon:hover,
+#battery:hover,
+#mpris:hover {
+    background: #D3C6AA;
+    color: #293136;
+}
+
+/* === Optional animation === */
+@keyframes blink {
+  to {
+    background-color: #D3C6AA;
+    color: #293136;
+  }
+}

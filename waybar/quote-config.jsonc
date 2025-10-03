@@ -1,0 +1,15 @@
+{
+    "layer": "bottom",
+    "position": "bottom",
+    "exclusive": false,
+
+    "modules-left": [],
+    "modules-center": ["custom/splash"],
+    "modules-right": [],
+
+    "custom/splash": {
+        "exec": "hyprctl splash",
+    "interval": "once",
+    "tooltip": false
+    },
+}

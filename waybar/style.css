@@ -1,0 +1,255 @@
+/* -- Global rules -- */
+* {
+    border: none;
+    font-family: "JetbrainsMono Nerd Font";
+    font-size: 15px;
+    min-height: 10px;
+}
+
+window#waybar {
+    background: rgba(0, 0, 0, 0);
+    opacity: 1;
+}
+
+window#waybar.hidden {
+    opacity: 0;
+}
+
+/* - Genera rules for visible modules -- */
+#custom-archicon,
+#clock,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#workspaces,
+#window,
+#mpris,
+#idle_inhibitor,
+#custom-wallpaper,
+#pulseaudio,
+#custom-backlight,
+#bluetooth,
+#network,
+#custom-tailscale,
+#custom-vpn-location,
+#power-profiles-daemon,
+#custom-battery {
+    background-color: #333c43;
+    color: #d3c6aa;
+    margin-top: 4px;
+    margin-bottom: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 3px;
+    padding-top: 3px;
+    transition: none;
+    border: 1px solid #d3c6aa;
+    opacity: 0.8;
+}
+
+/* Separation to the left */
+#custom-archicon,
+#cpu,
+#custom-tailscale,
+#idle_inhibitor {
+    margin-left: 3px;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+/* Separation to the rigth */
+#clock,
+#temperature,
+#custom-backlight,
+#battery {
+    margin-right: 3px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* -- Specific styles -- */
+
+/* Modules left */
+#custom-archicon {
+    font-size: 20px;
+    padding-right: 16px;
+    padding-left: 16px;
+    border-right: none;
+}
+
+#clock {
+    font-weight: bold;
+    font-size: 16px;
+    padding-right: 12px;
+}
+
+#window {
+    font-weight: bold;
+    border-radius: 10px;
+    margin-right: 3px;
+}
+
+#mpris {
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+/* Modules center */
+
+/* Modules right */
+
+#idle_inhibitor.activated {
+    background: #e67e80;
+    color: #293136;
+    padding-right: 16px;
+    padding-left: 10px;
+    border-right: none;
+}
+
+#idle_inhibitor.deactivated {
+    padding-right: 16px;
+    padding-left: 10px;
+    border-right: none;
+}
+
+#custom-wallpaper {
+    padding-right: 14px;
+    border-right: 1px;
+}
+
+#pulseaudio {
+    border-right: none;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+#custom-backlight {
+    padding-left: 6px;
+    padding-right: 12px;
+    margin-right: 3px;
+}
+
+#custom-tailscale {
+    border-right: none;
+    padding-right: 16px;
+    padding-left: 12px;
+    margin-left: 12px;
+}
+#custom-tailscale.connected {
+    background: #a7c080;
+    color: #293136;
+}
+
+#custom-vpn-location {
+    border-right: none;
+}
+
+#network {
+    padding-right: 14px;
+    padding-left: 12px;
+    border-right: none;
+}
+
+#bluetooth {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-left: 6px;
+    padding-right: 12px;
+}
+
+#power-profiles-daemon {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    padding-right: 16px;
+    padding-left: 10px;
+}
+#power-profiles-daemon.performance {
+    color: #e67e80;
+    border: 2px solid #e67e80;
+    border-right: none;
+}
+
+#power-profiles-daemon.balanced {
+    color: #7fbbb3;
+    border: 2px solid #7fbbb3;
+    border-right: none;
+}
+
+#power-profiles-daemon.power-saver {
+    color: #a7c080;
+    border: 2px solid #a7c080;
+    border-right: none;
+}
+
+#custom-battery {
+    font-weight: bold;
+    margin-right: 3px;
+}
+#custom-battery.full {
+    color: #a7c080;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-right: 13px;
+    border: 2px solid #a7c080;
+}
+
+#custom-battery.half {
+    color: #dbbc7f;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-right: 13px;
+    border: 2px solid #dbbc7f;
+}
+
+#custom-battery.quarter {
+    color: #e69875;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-right: 13px;
+    border: 2px solid #e69875;
+}
+
+#custom-battery.warning {
+    color: #e67e80;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-right: 13px;
+    border: 2px solid #e67e80;
+}
+
+#custom-battery.critical {
+    color: #e67e80;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-right: 13px;
+    border: 2px solid #e67e80;
+}
+
+#battery:hover,
+#custom-archicon:hover,
+#cpu:hover,
+#memory:hover,
+#disk:hover,
+#temperature:hover,
+#idle_inhibitor:hover,
+#custom-wallpaper:hover,
+#pulseaudio:hover,
+#custom-backlight:hover,
+#bluetooth:hover,
+#network:hover,
+#custom-tailscale:hover,
+#power-profiles-daemon:hover,
+#custom-battery:hover,
+#mpris:hover {
+    color: #293136;
+    background: #d3c6aa;
+}
+
+/* === Optional animation === */
+@keyframes blink {
+    to {
+        background-color: #d3c6aa;
+        color: #293136;
+    }
+}
