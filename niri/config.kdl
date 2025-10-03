@@ -433,7 +433,7 @@ binds {
 
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+T hotkey-overlay-title="Open a Terminal: ghostty /usr/sbin/naviterm" { spawn "ghostty"; }
+    Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "sh" "-c" "/home/penguin/.config/waybar/scripts/fuzzel/toggle-fuzzel.sh"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: gtklock" { spawn "gtklock"; }
     Mod+B hotkey-overlay-title="Open Browser: Librewolf" { spawn-sh "librewolf"; }
